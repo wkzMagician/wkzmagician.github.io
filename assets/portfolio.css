@@ -208,7 +208,7 @@ button:focus-visible {
 .octave {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(72px, 92px));
+  grid-template-columns: repeat(6, minmax(64px, 84px));
   height: 68px;
   border-left: 1px solid var(--line);
 }
@@ -255,7 +255,7 @@ button:focus-visible {
 .black-key {
   position: absolute;
   top: 0;
-  left: calc(var(--bk-pos) * 20% - 11px);
+  left: calc(var(--bk-pos) * 16.6667% - 11px);
   width: 22px;
   height: 36px;
   padding: 0;
@@ -979,13 +979,13 @@ h1 span {
 
   .octave {
     width: 100%;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     height: 54px;
   }
 
   .black-key {
     width: 18px;
-    left: calc(var(--bk-pos) * 20% - 9px);
+    left: calc(var(--bk-pos) * 16.6667% - 9px);
     height: 28px;
   }
 }
@@ -1138,7 +1138,7 @@ h1 span {
 
   .black-key {
     width: 14px;
-    left: calc(var(--bk-pos) * 20% - 7px);
+    left: calc(var(--bk-pos) * 16.6667% - 7px);
     height: 24px;
   }
 
@@ -1169,4 +1169,175 @@ h1 span {
   * {
     transition: none !important;
   }
+}
+
+/* ============================================================================
+   文章列表与详情页（Posts）
+   ============================================================================ */
+.post-list {
+  display: grid;
+  gap: 16px;
+}
+
+.post-card {
+  display: block;
+  padding: 22px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-card);
+}
+
+.post-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.post-card-tags {
+  color: var(--gold);
+}
+
+.post-card-title {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.post-card-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.post-nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.post-nav-bar a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.post-nav-bar a:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.post-article {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 4vw, 44px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.post-header {
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-header h1 {
+  margin: 8px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.25;
+}
+
+.post-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.post-body {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+  font-family: var(--serif);
+  margin: 1.8em 0 0.7em;
+  line-height: 1.35;
+}
+
+.post-body p {
+  margin: 0 0 1.15em;
+}
+
+.post-body a {
+  color: var(--gold);
+}
+
+.post-body blockquote {
+  margin: 1.2em 0;
+  padding: 0.6em 1em;
+  border-left: 3px solid var(--gold);
+  background: var(--surface-alt);
+  color: var(--muted);
+  border-radius: 0 8px 8px 0;
+}
+
+.post-body code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: var(--surface-alt);
+}
+
+.post-body pre {
+  margin: 1.2em 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+}
+
+.post-body pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  margin: 1.4em auto;
+}
+
+.post-body ul,
+.post-body ol {
+  padding-left: 1.5em;
+  margin: 0 0 1.2em;
 }

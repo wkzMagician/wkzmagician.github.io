@@ -49,4 +49,28 @@ git commit -m "Update website"
 git push origin main
 ```
 
-`npm run build` 会生成 `dist/index.html`，并把它复制到仓库根目录的 `index.html`。GitHub Pages 继续从 `main` 分支根目录发布；直接推送即可，无需 PR。`dist/` 和 `node_modules/` 不会提交到 Git。
+`npm run build` 会生成 `dist/index.html` 与 `dist/posts/`，并把它们同步到仓库根目录的 `index.html` 与 `posts/`。GitHub Pages 继续从 `main` 分支根目录发布；直接推送即可，无需 PR。`dist/` 和 `node_modules/` 不会提交到 Git。
+
+## 撰写博客文章（中英双语）
+
+每篇文章必须同时提供**中文版**与**英文版**，源文件放在 `src/posts/` 目录下，按同名配对：
+
+- 中文版：`src/posts/2026-11-29-my-post.md`
+- 英文版：`src/posts/2026-11-29-my-post.en.md`
+
+两份文件顶部各自加上对应的 Front Matter：
+
+```yaml
+---
+title: 文章标题 / Post Title
+date: 2026-11-29
+description: 一句话摘要 / One-line summary
+tags:
+  - 技术
+---
+```
+
+- 构建时会强制校验成对存在；如果缺少任意一方（除非中文版标记了 `draft: true`），`npm run build` 会直接报错提醒。
+- 配图可以放在 `assets/images/posts/` 下，文章中用 `/assets/images/posts/xxx.png` 引用。
+- 构建后文章会出现在首页「第四乐章 · 文章」以及 `/posts/` 归档页，右上角切换 `EN / 中文` 时标题、摘要、标签与正文会同步切换。
+- 配合 Wechatsync 分发时，中文平台直接读取 `.md`（如 `@wechatsync/cli`），英文平台可直接读取 `.en.md`，互不干扰。

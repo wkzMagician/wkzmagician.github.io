@@ -29,7 +29,7 @@ module.exports = {
 
   links: [
     { label: "GitHub", labelEn: "GitHub", url: "https://github.com/wkzMagician" },
-    // { label: "博客", labelEn: "Blog", url: "https://example.com" },
+    { label: "文章", labelEn: "Posts", url: "/posts/" },
   ],
 
   projects: [

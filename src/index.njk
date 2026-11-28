@@ -73,6 +73,11 @@
             <span class="key-index">V</span>
             <span class="key-label" data-i18n="navResearch">研究</span>
           </a>
+          <button type="button" class="black-key" style="--bk-pos: 5" data-note="587.33" tabindex="-1" aria-hidden="true"></button>
+          <a class="white-key" href="#posts" data-note="659.25">
+            <span class="key-index">VI</span>
+            <span class="key-label" data-i18n="navPosts">文章</span>
+          </a>
         </div>
       </nav>
 
@@ -221,6 +226,71 @@
       <div class="entry-list">
         {% set entries = site.researchs %}{% set movementPrefix = "Op. III" %}{% include "entry-list.njk" %}
       </div>
+    </section>
+
+    <section class="collection" id="posts" aria-labelledby="posts-title">
+      <div class="section-head">
+        <div class="movement-meta">
+          <span class="movement-num" data-i18n="mov4Num">第四乐章</span>
+          <span class="movement-tempo">Allegretto grazioso</span>
+        </div>
+        <div class="section-title-row">
+          <h2 id="posts-title" data-i18n="postsTitle">文章 · Posts</h2>
+          <span class="barline-mark" aria-hidden="true">
+            <i class="thin"></i><i class="thick"></i>
+          </span>
+        </div>
+      </div>
+
+      {% if collections.posts and collections.posts.length %}
+      <div class="post-list">
+        {% for post in collections.posts %}
+        {% if loop.index <= 3 %}
+        <a class="post-card" href="/posts/{{ post.fileSlug }}/" data-note="{{ 277.18 + (loop.index0 % 5) * 65.4 }}">
+          <div class="post-card-meta">
+            <time datetime="{{ post.date | dateDisplay }}">{{ post.date | dateDisplay }}</time>
+            {% if post.data.tags and post.data.tags.length %}
+            <span class="post-card-tags lang-zh">{{ post.data.tags | join(" · ") }}</span>
+            {% endif %}
+            {% if post.data.enPost and post.data.enPost.tags and post.data.enPost.tags.length %}
+            <span class="post-card-tags lang-en">{{ post.data.enPost.tags | join(" · ") }}</span>
+            {% elif post.data.tags and post.data.tags.length %}
+            <span class="post-card-tags lang-en">{{ post.data.tags | join(" · ") }}</span>
+            {% endif %}
+          </div>
+          <h3 class="post-card-title">
+            <span class="lang-zh">{{ post.data.title | escape }}</span>
+            <span class="lang-en">{{ post.data.enPost.title | escape }}</span>
+          </h3>
+          {% if post.data.description or (post.data.enPost and post.data.enPost.description) %}
+          <p class="post-card-desc">
+            {% if post.data.description %}<span class="lang-zh">{{ post.data.description | escape }}</span>{% endif %}
+            {% if post.data.enPost and post.data.enPost.description %}<span class="lang-en">{{ post.data.enPost.description | escape }}</span>{% endif %}
+          </p>
+          {% endif %}
+        </a>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div class="entry-more-wrap">
+        <a class="entry-more-btn" href="/posts/">
+          <span class="more-icon" aria-hidden="true">&#9835;</span>
+          <span class="lang-zh">全部文章 · 查看归档（共 {{ collections.posts.length }} 篇）</span>
+          <span class="lang-en">All Posts · Archive ({{ collections.posts.length }})</span>
+        </a>
+      </div>
+      {% else %}
+      <div class="rest-state" role="status">
+        <div class="rest-staff" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <div class="rest-symbol">&#119099;</div>
+        </div>
+        <div class="rest-caption">
+          <strong data-i18n="restTitle">Tacet &middot; 休止待奏</strong>
+          <span data-i18n="restSub">乐章谱写中，内容待添加</span>
+        </div>
+      </div>
+      {% endif %}
     </section>
   </main>
 
