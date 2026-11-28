@@ -59,6 +59,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 
 body {
@@ -67,7 +68,8 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.75;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.35s ease, color 0.35s ease;
   background-image:
     radial-gradient(circle at 18% 12%, var(--gold-soft), transparent 42%),
@@ -644,6 +646,45 @@ h1 span {
   gap: 22px;
 }
 
+.entry-list:not(.is-expanded) .entry.is-overflow {
+  display: none;
+}
+
+.entry-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.entry-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 26px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line-strong);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.entry-more-btn .more-icon {
+  color: var(--gold);
+  font-size: 15px;
+}
+
+.entry-more-btn:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line-strong);
+}
+
 .entry {
   display: grid;
   grid-template-columns: 62px minmax(0, 1.05fr) minmax(260px, 0.95fr);
@@ -917,39 +958,64 @@ h1 span {
 }
 
 /* 响应式 */
-@media (max-width: 960px) {
+@media (max-width: 1020px) {
   .piano-header-inner {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
     padding-bottom: 10px;
+  }
+
+  .stage-controls {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .piano-keyboard {
     grid-column: 1 / -1;
     order: 3;
-    overflow-x: auto;
-    justify-content: flex-start;
+    justify-content: stretch;
   }
 
   .octave {
     width: 100%;
-    grid-template-columns: repeat(5, minmax(64px, 1fr));
-    height: 58px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: 54px;
   }
 
   .black-key {
-    height: 30px;
+    width: 18px;
+    left: calc(var(--bk-pos) * 20% - 9px);
+    height: 28px;
   }
 }
 
 @media (max-width: 780px) {
+  html {
+    scroll-padding-top: 132px;
+  }
+
   .page {
-    width: min(100% - 32px, 600px);
+    width: min(100% - 28px, 600px);
+  }
+
+  .hero {
+    padding: 24px 0 28px;
+  }
+
+  .score-meta {
+    margin-bottom: 22px;
+    font-size: 13px;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 24px;
     text-align: center;
+  }
+
+  .portrait {
+    width: min(62vw, 220px);
   }
 
   .eyebrow,
@@ -960,6 +1026,21 @@ h1 span {
   .tagline {
     margin-left: auto;
     margin-right: auto;
+    margin-bottom: 22px;
+  }
+
+  .staff-interactive {
+    margin-top: 28px;
+    height: 76px;
+    touch-action: pan-y;
+  }
+
+  .collection {
+    padding: 42px 0 54px;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
   }
 
   .entry {
@@ -993,7 +1074,7 @@ h1 span {
     grid-row: 2;
     border-left: 0;
     border-bottom: 1px solid var(--line);
-    min-height: 210px;
+    min-height: 200px;
   }
 
   .rest-state {
@@ -1003,6 +1084,72 @@ h1 span {
 
   .rest-caption {
     text-align: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .piano-header-inner {
+    width: calc(100% - 24px);
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-top: 6px;
+  }
+
+  .brand-mark {
+    padding: 4px 0 0;
+  }
+
+  .brand-clef {
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+  }
+
+  .brand-text strong {
+    font-size: 17px;
+  }
+
+  .stage-controls {
+    justify-content: flex-start;
+  }
+
+  .control-pill {
+    min-height: 32px;
+    padding: 4px 10px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .octave {
+    height: 48px;
+  }
+
+  .white-key {
+    padding: 5px 2px 6px;
+  }
+
+  .key-index {
+    font-size: 10px;
+  }
+
+  .key-label {
+    font-size: 10px;
+  }
+
+  .black-key {
+    width: 14px;
+    left: calc(var(--bk-pos) * 20% - 7px);
+    height: 24px;
+  }
+
+  .key-link {
+    min-height: 40px;
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  .coda-footer {
+    padding: 32px 16px 48px;
   }
 }
 

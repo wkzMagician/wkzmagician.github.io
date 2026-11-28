@@ -21,6 +21,11 @@
           document.documentElement.setAttribute("data-lang", savedLang);
           document.documentElement.lang = savedLang === "en" ? "en" : "zh-CN";
         }
+        var preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "audio";
+        preload.href = savedTheme === "dark" ? "assets/audio/nocturne-op9-no1.mp3" : "assets/audio/waltz-op64-no2.mp3";
+        document.head.appendChild(preload);
       } catch (e) {}
     })();
   </script>

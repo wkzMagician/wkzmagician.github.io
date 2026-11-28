@@ -21,6 +21,11 @@
           document.documentElement.setAttribute("data-lang", savedLang);
           document.documentElement.lang = savedLang === "en" ? "en" : "zh-CN";
         }
+        var preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "audio";
+        preload.href = savedTheme === "dark" ? "assets/audio/nocturne-op9-no1.mp3" : "assets/audio/waltz-op64-no2.mp3";
+        document.head.appendChild(preload);
       } catch (e) {}
     })();
   </script>
@@ -190,20 +195,20 @@
     <div class="entry-copy">
       <div class="entry-kicker">Op. I &middot; Etude 1</div>
       <h3>
-        <span class="lang-zh">re0-roadmap</span>
-        <span class="lang-en">re0-roadmap</span>
+        <span class="lang-zh">slay-the-model</span>
+        <span class="lang-en">slay-the-model</span>
       </h3>
 
       <p class="entry-description">
-        <span class="lang-zh">把研究资料整理为可编辑的阅读路线图：用节点归纳主题、用箭头表达前置关系，并记录阅读进度。</span>
-        <span class="lang-en">Organize research materials into an editable reading roadmap: group topics as nodes, express prerequisites with arrows, and track reading progress.</span>
+        <span class="lang-zh">纯终端的一代杀戮尖塔全量1：1复刻！你可以在终端玩尖塔了！支持接入agent进行游玩。</span>
+        <span class="lang-en">A full, 1:1 recreation of *Slay the Spire* that runs entirely in the terminal! You can now play *Slay the Spire* right from your command line. It also supports integration with AI agents for automated gameplay.</span>
       </p>
 
 
       <div class="entry-links">
 
 
-        <a href="https://github.com/wkzMagician/re0-roadmap" target="_blank" rel="noopener noreferrer">
+        <a href="https://github.com/wkzMagician/slay-the-model" target="_blank" rel="noopener noreferrer">
           <span class="lang-zh">GitHub</span>
           <span class="lang-en">GitHub</span>
         </a>
@@ -242,11 +247,152 @@
       </svg>
       <div class="entry-visual-plate">
         <span class="plate-clef" aria-hidden="true">&#9835;</span>
+        <span class="entry-visual-label">slay-the-model</span>
+      </div>
+
+    </div>
+  </article>
+
+  <article class="entry" data-note="342.58000000000004">
+    <div class="entry-spine" aria-hidden="true">
+      <span class="opus-index">No. 02</span>
+      <div class="mini-keys">
+        <i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i>
+      </div>
+      <span class="opus-tag">Op. I</span>
+    </div>
+
+    <div class="entry-copy">
+      <div class="entry-kicker">Op. I &middot; Etude 2</div>
+      <h3>
+        <span class="lang-zh">AttnWall</span>
+        <span class="lang-en">AttnWall</span>
+      </h3>
+
+      <p class="entry-description">
+        <span class="lang-zh">把 Codex、DeepSeek、ChatGPT 等多个平台的 AI 对话汇集到一个私人收件箱中；支持专注计时器（专注期间暂缓通知）、网页端直接回复以及手机端 PWA 推送通知，由你掌控自己的注意力。</span>
+        <span class="lang-en">Your attention, your rules. AttnWall brings AI conversations from Codex, DeepSeek, and ChatGPT into one private inbox—featuring a focus timer to hold notifications until focus ends, direct web replies, and mobile PWA push notifications.</span>
+      </p>
+
+
+      <div class="entry-links">
+
+
+        <a href="https://github.com/wkzMagician/AttnWall" target="_blank" rel="noopener noreferrer">
+          <span class="lang-zh">GitHub</span>
+          <span class="lang-en">GitHub</span>
+        </a>
+
+
+      </div>
+
+    </div>
+
+    <div class="entry-visual is-placeholder">
+
+      <svg class="score-artwork" viewBox="0 0 600 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+          <line x1="0" y1="152" x2="600" y2="152"/>
+          <line x1="0" y1="176" x2="600" y2="176"/>
+          <line x1="0" y1="200" x2="600" y2="200"/>
+          <line x1="0" y1="224" x2="600" y2="224"/>
+          <line x1="0" y1="248" x2="600" y2="248"/>
+        </g>
+        <circle cx="394" cy="200" r="128" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+        <circle cx="214" cy="200" r="88" stroke="var(--gold)" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="4 6"/>
+        <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5">
+          <line x1="96" y1="168" x2="96" y2="232"/>
+          <line x1="116" y1="142" x2="116" y2="258"/>
+          <line x1="136" y1="120" x2="136" y2="280"/>
+          <line x1="156" y1="156" x2="156" y2="244"/>
+          <line x1="444" y1="156" x2="444" y2="244"/>
+          <line x1="464" y1="126" x2="464" y2="274"/>
+          <line x1="484" y1="148" x2="484" y2="252"/>
+          <line x1="504" y1="172" x2="504" y2="228"/>
+        </g>
+        <circle cx="136" cy="176" r="6" fill="currentColor" fill-opacity="0.65"/>
+        <line x1="142" y1="176" x2="142" y2="132" stroke="currentColor" fill-opacity="0.65" stroke-width="1.6"/>
+        <circle cx="464" cy="224" r="6" fill="var(--gold)" fill-opacity="0.85"/>
+        <line x1="458" y1="224" x2="458" y2="268" stroke="var(--gold)" stroke-opacity="0.85" stroke-width="1.6"/>
+      </svg>
+      <div class="entry-visual-plate">
+        <span class="plate-clef" aria-hidden="true">&#9835;</span>
+        <span class="entry-visual-label">AttnWall</span>
+      </div>
+
+    </div>
+  </article>
+
+  <article class="entry" data-note="407.98">
+    <div class="entry-spine" aria-hidden="true">
+      <span class="opus-index">No. 03</span>
+      <div class="mini-keys">
+        <i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i>
+      </div>
+      <span class="opus-tag">Op. I</span>
+    </div>
+
+    <div class="entry-copy">
+      <div class="entry-kicker">Op. I &middot; Etude 3</div>
+      <h3>
+        <span class="lang-zh">re0-roadmap</span>
+        <span class="lang-en">re0-roadmap</span>
+      </h3>
+
+      <p class="entry-description">
+        <span class="lang-zh">把研究资料整理为可编辑的阅读路线图：用节点归纳主题、用箭头表达前置关系，并记录阅读进度。</span>
+        <span class="lang-en">Organize research materials into an editable reading roadmap: group topics as nodes, express prerequisites with arrows, and track reading progress.</span>
+      </p>
+
+
+      <div class="entry-links">
+
+
+        <a href="https://github.com/wkzMagician/re0-roadmap" target="_blank" rel="noopener noreferrer">
+          <span class="lang-zh">GitHub</span>
+          <span class="lang-en">GitHub</span>
+        </a>
+
+
+      </div>
+
+    </div>
+
+    <div class="entry-visual is-placeholder">
+
+      <svg class="score-artwork" viewBox="0 0 600 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+          <line x1="0" y1="152" x2="600" y2="152"/>
+          <line x1="0" y1="176" x2="600" y2="176"/>
+          <line x1="0" y1="200" x2="600" y2="200"/>
+          <line x1="0" y1="224" x2="600" y2="224"/>
+          <line x1="0" y1="248" x2="600" y2="248"/>
+        </g>
+        <circle cx="341" cy="200" r="128" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+        <circle cx="251" cy="200" r="88" stroke="var(--gold)" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="4 6"/>
+        <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5">
+          <line x1="96" y1="168" x2="96" y2="232"/>
+          <line x1="116" y1="142" x2="116" y2="258"/>
+          <line x1="136" y1="120" x2="136" y2="280"/>
+          <line x1="156" y1="156" x2="156" y2="244"/>
+          <line x1="444" y1="156" x2="444" y2="244"/>
+          <line x1="464" y1="126" x2="464" y2="274"/>
+          <line x1="484" y1="148" x2="484" y2="252"/>
+          <line x1="504" y1="172" x2="504" y2="228"/>
+        </g>
+        <circle cx="136" cy="176" r="6" fill="currentColor" fill-opacity="0.65"/>
+        <line x1="142" y1="176" x2="142" y2="132" stroke="currentColor" fill-opacity="0.65" stroke-width="1.6"/>
+        <circle cx="464" cy="224" r="6" fill="var(--gold)" fill-opacity="0.85"/>
+        <line x1="458" y1="224" x2="458" y2="268" stroke="var(--gold)" stroke-opacity="0.85" stroke-width="1.6"/>
+      </svg>
+      <div class="entry-visual-plate">
+        <span class="plate-clef" aria-hidden="true">&#9835;</span>
         <span class="entry-visual-label">re0-roadmap</span>
       </div>
 
     </div>
   </article>
+
 
 
 
@@ -268,16 +414,57 @@
       </div>
       <div class="entry-list">
 
-  <div class="rest-state" role="status">
-    <div class="rest-staff" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-      <div class="rest-symbol">&#119099;</div>
+
+  <article class="entry" data-note="277.18">
+    <div class="entry-spine" aria-hidden="true">
+      <span class="opus-index">No. 01</span>
+      <div class="mini-keys">
+        <i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i>
+      </div>
+      <span class="opus-tag">Op. II</span>
     </div>
-    <div class="rest-caption">
-      <strong data-i18n="restTitle">Tacet &middot; 休止待奏</strong>
-      <span data-i18n="restSub">乐章谱写中，内容待添加</span>
+
+    <div class="entry-copy">
+      <div class="entry-kicker">Op. II &middot; Etude 1</div>
+      <h3>
+        <span class="lang-zh">杀戮尖塔2建筑师模组</span>
+        <span class="lang-en">TheArchitect mod for sts2</span>
+      </h3>
+
+      <p class="entry-description">
+        <span class="lang-zh">《杀戮尖塔 2》可玩角色模组「建筑师（TheArchitect）」，将建筑师带入可游玩体验，可在 Steam 创意工坊搜索 TheArchitect / 建筑师 订阅游玩。</span>
+        <span class="lang-en">A playable character mod for Slay the Spire 2 featuring The Architect. Search TheArchitect on the Steam Workshop to subscribe and play.</span>
+      </p>
+
+
+      <div class="entry-links">
+
+
+        <a href="https://www.bilibili.com/video/BV15ia66XEtv" target="_blank" rel="noopener noreferrer">
+          <span class="lang-zh">Bilibili 视频</span>
+          <span class="lang-en">Bilibili Video</span>
+        </a>
+
+
+
+        <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3810793277" target="_blank" rel="noopener noreferrer">
+          <span class="lang-zh">Steam 创意工坊</span>
+          <span class="lang-en">Steam Workshop</span>
+        </a>
+
+
+      </div>
+
     </div>
-  </div>
+
+    <div class="entry-visual">
+
+      <img src="assets/images/the-architect-mod.jpg" alt="杀戮尖塔2建筑师模组" loading="lazy">
+
+    </div>
+  </article>
+
+
 
 
       </div>

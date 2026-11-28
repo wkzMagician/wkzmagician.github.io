@@ -1,6 +1,6 @@
 {% if entries and entries.length %}
   {% for item in entries %}
-  <article class="entry" data-note="{{ 277.18 + (loop.index0 % 5) * 65.4 }}">
+  <article class="entry{% if loop.index > 3 %} is-overflow{% endif %}" data-note="{{ 277.18 + (loop.index0 % 5) * 65.4 }}">
     <div class="entry-spine" aria-hidden="true">
       <span class="opus-index">No. {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
       <div class="mini-keys">
@@ -72,6 +72,15 @@
     </div>
   </article>
   {% endfor %}
+  {% if entries.length > 3 %}
+  <div class="entry-more-wrap">
+    <button type="button" class="entry-more-btn" data-more-toggle aria-expanded="false" data-total="{{ entries.length }}">
+      <span class="more-icon" aria-hidden="true">&#9835;</span>
+      <span class="lang-zh" data-more-zh>更多 · 查看全部（共 {{ entries.length }} 项）</span>
+      <span class="lang-en" data-more-en>More · View All ({{ entries.length }})</span>
+    </button>
+  </div>
+  {% endif %}
 {% else %}
   <div class="rest-state" role="status">
     <div class="rest-staff" aria-hidden="true">

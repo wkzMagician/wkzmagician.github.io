@@ -200,12 +200,19 @@
     if (!bgmTracks[key]) {
       var audio = new Audio(BGM_TRACKS[key]);
       audio.loop = true;
-      audio.preload = "none";
+      audio.preload = "auto";
       audio.volume = 0;
       bgmTracks[key] = audio;
     }
     return bgmTracks[key];
   }
+
+  // 页面加载即预热当前主题音频与音效上下文，缩短起奏等待
+  (function preloadInitialAudio() {
+    var initKey = currentTheme === "dark" ? "dark" : "light";
+    var initAudio = getTrack(initKey);
+    initAudio.load();
+  })();
 
   function fadeTrack(key, targetVol, durationMs, onDone) {
     var audio = bgmTracks[key];
@@ -258,16 +265,17 @@
 
     var nextAudio = getTrack(nextKey);
     activeTrackKey = nextKey;
+    if (nextAudio.volume < 0.14) nextAudio.volume = 0.14;
     var playPromise = nextAudio.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise.then(function () {
-        fadeTrack(nextKey, 0.55, 650);
+        fadeTrack(nextKey, 0.55, 220);
       }).catch(function () {
         // 浏览器拦截自动播放时保持开启状态，待首次任意交互即刻自动起奏
         bindAutoplayUnlock();
       });
     } else {
-      fadeTrack(nextKey, 0.55, 650);
+      fadeTrack(nextKey, 0.55, 220);
     }
   }
 
@@ -334,16 +342,44 @@
       var note = parseFloat(el.getAttribute("data-note"));
       playSfxNote(note, 0.7);
     });
-    el.addEventListener("mousedown", function () {
+    el.addEventListener("pointerdown", function () {
       el.classList.add("is-pressed");
       var note = parseFloat(el.getAttribute("data-note"));
       playSfxNote(note, 1.05);
     });
-    el.addEventListener("mouseup", function () {
+    el.addEventListener("pointerup", function () {
+      el.classList.remove("is-pressed");
+    });
+    el.addEventListener("pointercancel", function () {
       el.classList.remove("is-pressed");
     });
     el.addEventListener("mouseleave", function () {
       el.classList.remove("is-pressed");
+    });
+  });
+
+  /* 2.5 每个乐章超过 3 项时的「更多 / 收起」展开控制 */
+  document.querySelectorAll("[data-more-toggle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var list = btn.closest(".entry-list");
+      if (!list) return;
+      var expanded = list.classList.toggle("is-expanded");
+      var total = btn.getAttribute("data-total") || "";
+      btn.setAttribute("aria-expanded", String(expanded));
+
+      var zhSpan = btn.querySelector("[data-more-zh]");
+      var enSpan = btn.querySelector("[data-more-en]");
+      if (zhSpan) {
+        zhSpan.textContent = expanded
+          ? "收起 · 仅显示前 3 项"
+          : "更多 · 查看全部（共 " + total + " 项）";
+      }
+      if (enSpan) {
+        enSpan.textContent = expanded
+          ? "Less · Show Top 3"
+          : "More · View All (" + total + ")";
+      }
+      playSfxNote(expanded ? 554.37 : 415.3, 0.8);
     });
   });
 
@@ -512,10 +548,10 @@
 
     var stringNotes = [415.3, 369.99, 329.63, 293.66, 277.18];
 
-    staffContainer.addEventListener("mousemove", function (e) {
+    function pluckStaffAt(clientX, clientY) {
       var rect = staffContainer.getBoundingClientRect();
-      var xRatio = Math.max(0.08, Math.min(0.92, (e.clientX - rect.left) / rect.width));
-      var y = e.clientY - rect.top;
+      var xRatio = Math.max(0.08, Math.min(0.92, (clientX - rect.left) / rect.width));
+      var y = clientY - rect.top;
 
       strings.forEach(function (st, idx) {
         var lineY = 14 + idx * 14;
@@ -523,15 +559,36 @@
           st.vel = (y - lastY) * 0.9;
           st.pluckX = xRatio;
           playSfxNote(stringNotes[idx], 0.65);
-        } else if (Math.abs(y - lineY) < 4 && Math.abs(st.amp) < 1) {
+        } else if (Math.abs(y - lineY) < 6 && Math.abs(st.amp) < 1) {
           st.vel = 4.5;
           st.pluckX = xRatio;
         }
       });
       lastY = y;
+    }
+
+    staffContainer.addEventListener("mousemove", function (e) {
+      pluckStaffAt(e.clientX, e.clientY);
     });
 
+    staffContainer.addEventListener("touchstart", function (e) {
+      if (e.touches && e.touches[0]) {
+        lastY = null;
+        pluckStaffAt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    staffContainer.addEventListener("touchmove", function (e) {
+      if (e.touches && e.touches[0]) {
+        pluckStaffAt(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+
     staffContainer.addEventListener("mouseleave", function () {
+      lastY = null;
+    });
+
+    staffContainer.addEventListener("touchend", function () {
       lastY = null;
     });
 
