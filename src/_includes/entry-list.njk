@@ -1,26 +1,86 @@
 {% if entries and entries.length %}
   {% for item in entries %}
-  <article class="entry">
+  <article class="entry" data-note="{{ 277.18 + (loop.index0 % 5) * 65.4 }}">
+    <div class="entry-spine" aria-hidden="true">
+      <span class="opus-index">No. {% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
+      <div class="mini-keys">
+        <i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i><i class="mk-b"></i><i class="mk-w"></i>
+      </div>
+      <span class="opus-tag">{{ movementPrefix }}</span>
+    </div>
+
     <div class="entry-copy">
-      <h3>{{ item.title | escape }}</h3>
-      {% if item.description %}<p class="entry-description">{{ item.description | escape }}</p>{% endif %}
+      <div class="entry-kicker">{{ movementPrefix }} &middot; Etude {{ loop.index }}</div>
+      <h3>
+        <span class="lang-zh">{{ item.title | escape }}</span>
+        <span class="lang-en">{{ item.titleEn | default(item.title) | escape }}</span>
+      </h3>
+      {% if item.description %}
+      <p class="entry-description">
+        <span class="lang-zh">{{ item.description | escape }}</span>
+        <span class="lang-en">{{ item.descriptionEn | default(item.description) | escape }}</span>
+      </p>
+      {% endif %}
       {% if item.links and item.links.length %}
       <div class="entry-links">
         {% for link in item.links %}
-        {% if link.label and link.url %}<a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }}</a>{% endif %}
+        {% if link.label and link.url %}
+        <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">
+          <span class="lang-zh">{{ link.label | escape }}</span>
+          <span class="lang-en">{{ link.labelEn | default(link.label) | escape }}</span>
+        </a>
+        {% endif %}
         {% endfor %}
       </div>
       {% endif %}
     </div>
+
     <div class="entry-visual{% if not item.image %} is-placeholder{% endif %}">
       {% if item.image %}
-      <img src="{{ item.image | escape }}" alt="{{ item.title | escape }} 的展示图片" loading="lazy">
+      <img src="{{ item.image | escape }}" alt="{{ item.title | escape }}" loading="lazy">
       {% else %}
-      <span class="entry-visual-label">{{ item.title | escape }}</span>
+      <svg class="score-artwork" viewBox="0 0 600 400" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+        <g stroke="currentColor" stroke-opacity="0.14" stroke-width="1">
+          <line x1="0" y1="152" x2="600" y2="152"/>
+          <line x1="0" y1="176" x2="600" y2="176"/>
+          <line x1="0" y1="200" x2="600" y2="200"/>
+          <line x1="0" y1="224" x2="600" y2="224"/>
+          <line x1="0" y1="248" x2="600" y2="248"/>
+        </g>
+        <circle cx="{{ 320 + (loop.index * 37) % 90 }}" cy="200" r="128" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+        <circle cx="{{ 260 - (loop.index * 23) % 60 }}" cy="200" r="88" stroke="var(--gold)" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="4 6"/>
+        <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5">
+          <line x1="96" y1="168" x2="96" y2="232"/>
+          <line x1="116" y1="142" x2="116" y2="258"/>
+          <line x1="136" y1="120" x2="136" y2="280"/>
+          <line x1="156" y1="156" x2="156" y2="244"/>
+          <line x1="444" y1="156" x2="444" y2="244"/>
+          <line x1="464" y1="126" x2="464" y2="274"/>
+          <line x1="484" y1="148" x2="484" y2="252"/>
+          <line x1="504" y1="172" x2="504" y2="228"/>
+        </g>
+        <circle cx="136" cy="176" r="6" fill="currentColor" fill-opacity="0.65"/>
+        <line x1="142" y1="176" x2="142" y2="132" stroke="currentColor" fill-opacity="0.65" stroke-width="1.6"/>
+        <circle cx="464" cy="224" r="6" fill="var(--gold)" fill-opacity="0.85"/>
+        <line x1="458" y1="224" x2="458" y2="268" stroke="var(--gold)" stroke-opacity="0.85" stroke-width="1.6"/>
+      </svg>
+      <div class="entry-visual-plate">
+        <span class="plate-clef" aria-hidden="true">&#9835;</span>
+        <span class="entry-visual-label">{{ item.title | escape }}</span>
+      </div>
       {% endif %}
     </div>
   </article>
   {% endfor %}
 {% else %}
-  <p class="empty-state">内容待添加</p>
+  <div class="rest-state" role="status">
+    <div class="rest-staff" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span>
+      <div class="rest-symbol">&#119099;</div>
+    </div>
+    <div class="rest-caption">
+      <strong data-i18n="restTitle">Tacet &middot; 休止待奏</strong>
+      <span data-i18n="restSub">乐章谱写中，内容待添加</span>
+    </div>
+  </div>
 {% endif %}
